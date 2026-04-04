@@ -1,0 +1,55 @@
+weapons:
+  ranged:
+  slashing:
+  piercing:
+  blunt:
+armor:
+  light:
+  medium:
+  heavy:
+scrolls:
+# scrolls, like spellbooks can be scrolls of any spell.  When a scroll is generated, it will be assigned a spell, and the scroll's name will be based on the spell. 
+# The "size" of a scroll determines how many uses it has before it is consumed.  A small scroll has 1 use, a medium scroll has 3 uses, and a long scroll has 5 uses.
+  - small_scroll
+  - medium_scroll
+  - long_scroll
+wands:
+  - iron_wand
+  - steel_wand
+  - molybdenum_wand
+  - crystal_wand
+potions:
+rings:
+# Rings can provide a variety of passive bonuses, such as increased health, mana, or resistances. 
+  - ring_of_health
+  - ring_of_mana
+  - ring_of_strength
+  - ring_of_agility
+  - ring_of_intellect
+  - ring_of_resistance
+  - ring_of_luck
+  - ring_of_protection
+  - ring_of_regeneration
+  - ring_of_stealth
+amulets:
+food:
+# Food is used to restore hunger, and can also provide temporary buffs or debuffs.  The "size" of a food item determines how much hunger it restores.  
+  - small_meal
+  - large_meal
+  - field_ration
+  - medicinal_herbs
+tools:
+spellbooks:
+# spellbooks, like scrolls can be books of any spell.  When a spellbook is generated, it will be assigned a spell, and the book's name will be based on the spell. 
+# Using a spellbook removes it from the player's inventory and they permanently learn the spell.
+  - rare_spellbook
+  - common_spellbook
+  - demonic_spellbook
+  - holy_spellbook
+  - elemental_spellbook
+  - cantrips_spellbook
+artifacts:
+
+
+# notes
+# 

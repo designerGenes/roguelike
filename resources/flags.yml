@@ -1,0 +1,117 @@
+
+spell:
+  about_effects:
+    - damage: "The spell deals damage to the target, reducing their hp and potentially killing them if their hp reaches 0."
+    - healing: "The spell heals the target, restoring their hp and potentially saving them from death if their hp was low."
+    - buff: "The spell provides a temporary boost to the target's stats or abilities, making them more effective in combat or other situations."
+    - debuff: "The spell applies a temporary negative effect to the target's stats or abilities, making them less effective in combat or other situations."
+    - utility: "The spell provides a useful effect that is not directly related to combat, such as teleportation, invisibility, or summoning a creature to assist the player."
+  about_properties:
+    - area_of_effect: "The spell affects an area around the target, potentially hitting multiple enemies or allies within that area."
+    - single_target: "The spell affects only a single target, making it more focused but less versatile than area of effect spells."
+    - instant: "The spell takes effect immediately upon casting, making it useful for quick reactions in combat."
+    - delayed: "The spell takes effect after a short delay, allowing the player to set up combos or catch enemies off guard."
+    - channelled: "The spell requires the caster to maintain concentration for its duration, making it powerful but also risky if the caster is interrupted or takes damage."
+    - passive: "The spell provides a constant effect without needing to be actively cast, making it a useful choice for long-term benefits or support roles."
+item:
+  about_value:
+    - worthless: "The item is worthless and has no value or use to the player."
+    - common: "The item is common and may have some basic uses or value, but is not particularly rare or powerful."
+    - uncommon: "The item is uncommon and may have some useful properties or be more valuable than common items, but is not particularly rare or powerful."
+    - rare: "The item is rare and may have unique properties or be more valuable than common and uncommon items, but is not particularly powerful."
+    - epic: "The item is epic and may have powerful properties or be very valuable, but is not the most powerful or valuable item in the game."
+    - legendary: "The item is legendary and may have extremely powerful properties or be extremely valuable, making it one of the best items in the game."
+  about_properties:
+    - cursed: "The item is cursed and may have negative effects on the player when equipped or used, such as reducing stats or causing status ailments."
+    - fragile: "The item is fragile and may break or degrade after a certain number of uses, making it less reliable in combat or other situations."
+    - indestructible: "The item is indestructible and cannot be broken or degraded, making it a reliable choice for combat or other situations."
+    - magical: "The item is magical and may have special properties or abilities that can be used by the player, such as casting spells or providing buffs."
+    - non_magical: "The item is non-magical and does not have any special properties or abilities, but may still be useful for combat or other situations."
+    - consumable: "The item is consumable and can be used once to provide a temporary benefit or effect, such as healing or stat boosts."
+    - reusable: "The item is reusable and can be used multiple times without being consumed, making it a more reliable choice for combat or other situations."
+entity:
+  conditions:  
+  # these are temporary states that can affect the entity's stats, abilities, or behavior in various ways, 
+  # and may have a duration or be cured by certain actions or items
+    - poisoned: "The entity is poisoned and will take damage over time until the poison wears off or is cured."
+    - cursed: "The entity is cursed and may have negative effects on its stats or abilities, making it more difficult to survive or succeed in combat."
+    - asleep: "The entity is asleep and cannot take any actions until it wakes up, making it vulnerable to attacks or other dangers."
+    - confused: "The entity is confused and may have a chance to attack itself or allies instead of the intended target, making it unpredictable in combat."
+    - enraged: "The entity is enraged and may have increased attack power or aggression."
+    - frozen: "The entity is frozen and cannot move or take actions until it thaws, making it vulnerable to attacks or other dangers."
+    - crippled: "The entity is crippled and may have reduced movement speed or be unable to use certain abilities, making it less effective in combat or other situations."
+    - hungry: "The entity is hungry and may have reduced stats or be more likely to flee from combat, making it less effective in combat or other situations."
+    - overburdened: "The entity is overburdened and may have reduced movement speed or be unable to carry additional items, making it less effective in combat or other situations."
+    - blind: "The entity is blind and may have reduced accuracy or be unable to see certain types of enemies or items, making it less effective in combat or other situations."
+    - silenced: "The entity is silenced and cannot use any abilities that require speech such as spells or curses, making it less effective in combat or other situations."
+  about_loot: 
+  # these are permanent traits that affect the loot dropped by the monster when defeated
+    - poor: "The monster is poor and may be less likely to drop valuable items when defeated."
+    - rich: "The monster is rich and may be more likely to drop valuable items when defeated."
+    - occult: "The monster is occult and may drop rare or magical items when defeated."
+    - melting_loot: "The monster's loot will rapidly degrade until it is picked up, at which point it will be permanently preserved."
+    - cursed_loot: "The monster's loot is cursed and may have negative effects on the player when picked up, such as reducing stats or causing status ailments."
+    - often_carries_spellbooks: "The monster often carries spellbooks, which may contain powerful spells that the player can learn when defeated."
+    - often_carries_potions: "The monster often carries potions, which may have beneficial effects when consumed by the player after defeating the monster."
+    - often_carries_scrolls: "The monster often carries scrolls, which may contain powerful spells or useful information that the player can use after defeating the monster."
+    - often_carries_wands: "The monster often carries wands, which may contain powerful spells that the player can use after defeating the monster."
+    - often_carries_weapons: "The monster often carries weapons, which may be useful for the player to equip or sell after defeating the monster."
+    - often_carries_armor: "The monster often carries armor, which may be useful for the player to equip or sell after defeating the monster."
+    - often_carries_jewelry: "The monster often carries jewelry, which may be valuable or have magical properties that the player can benefit from after defeating the monster."
+    - often_carries_food: "The monster often carries food, which may be useful for the player to consume or sell after defeating the monster."
+  about_combat: 
+  # these are permanent traits that affect the monster's combat abilities and behavior.  
+  # When a monster type has one of these traits, there is a high but not guaranteed chance that individual monsters of that type will have the trait, 
+  # and it may be possible for some monsters of that type to not have the trait, making it a general guideline rather than a strict rule for how the monster behaves in combat.
+    - fast: "The monster is fast and may have a higher speed stat, allowing it to act more frequently in combat or escape from danger more easily."
+    - strong: "The monster is strong and may have a higher attack stat, allowing it to deal more damage in combat."
+    - tough: "The monster is tough and may have a higher defense stat, allowing it to take less damage in combat."
+    - slow: "The monster is slow and may have a lower speed stat, making it less effective in combat or more vulnerable to attacks."
+    - fragile: "The monster is fragile and may have a lower hp stat, making it easier to defeat in combat"
+    - weak: "The monster is weak and its attacks may deal less damage or have a lower chance to hit."
+    - ranged: "The monster is a ranged attacker and may prefer to attack from a distance rather than engaging in melee combat."
+    - spellsword: "The monster uses both magic and physical attacks evenly."
+    - armored: "The monster is armored and may have a higher defense stat or be resistant to certain types of damage."
+  about_nature: 
+  # these are permanent traits that affect the monster's nature and behavior, and may influence the player's interactions with the monster 
+  # outside of combat or in certain situations
+    - undead: "The monster is undead and may be resistant to certain types of damage, such as poison or cold."
+    - draconic: "The monster is draconic and may have traits or abilities associated with dragons, such as flight or breath attacks."
+    - holy: "The monster is resistant to holy damage and will take less damage from attacks that are imbued with holy energy."
+    - human: "The monster is human and may have traits or behaviors that are similar to those of human characters."
+    - ghostly: "The monster is ghostly and may be able to pass through walls or be immune to physical attacks."
+    - vampiric: "The monster is vampiric and may be able to drain the life force of its victims to heal itself."
+    - psychic: "The monster is psychic and may be able to use mental powers to attack or defend itself."
+    - profane: "The monster is profane and may be associated with dark or evil forces, making it more dangerous or unpredictable."
+    - demonic: "The monster is demonic and may be associated with infernal or evil forces, making it more dangerous or unpredictable."
+    - mindless: "The monster is mindless and may be driven solely by instinct or hunger, making it more predictable but also more relentless in its attacks."
+    - golem: "The monster is a golem and may be made of stone, metal, or other materials, making it resistant to certain types of damage but also vulnerable to others."
+    - toxic: "The monster is toxic and may have poisonous attacks or be harmful to the player if touched or consumed."
+    - aquatic: "The monster is aquatic and may be found in water environments, making it more dangerous in those areas but also potentially vulnerable on land."
+    - elemental: "The monster is elemental and may be associated with a specific element, such as fire, water, earth, or air, giving it unique abilities and weaknesses based on that element."
+    - elemental_fire: "The monster is associated with the element of fire and may have abilities such as fire breath or resistance to fire damage, but may also be vulnerable to water or cold attacks."
+    - elemental_water: "The monster is associated with the element of water and may have abilities such as water manipulation or resistance to water damage, but may also be vulnerable to electric or fire attacks."
+    - elemental_earth: "The monster is associated with the element of earth and may have abilities such as earth manipulation or resistance to physical damage, but may also be vulnerable to air or water attacks."
+    - elemental_air: "The monster is associated with the element of air and may have abilities such as flight or resistance to air damage, but may also be vulnerable to earth or electric attacks."
+    - elemental_corruption: "The monster is associated with elemental corruption and may have abilities that are a twisted or corrupted version of elemental powers, making it unpredictable and dangerous."
+    - elemental_solar: "The monster is associated with the element of solar energy and may have abilities such as solar radiation or resistance to light-based attacks, but may also be vulnerable to darkness or shadow attacks."
+    - elemental_lunar: "The monster is associated with the element of lunar energy and may have abilities such as moonlight manipulation or resistance to darkness-based attacks, but may also be vulnerable to light or solar attacks."
+  about_behavior:
+    - pack_animal: "The monster is a pack animal and may be found in groups, making it more dangerous in numbers."
+    - cant_get_along: "The monster cannot get along with others and may be aggressive towards other monsters, making it more likely to attack or be attacked by other creatures."
+    - cowardly: "The monster is cowardly and may be more likely to flee from combat or avoid confrontation."
+    - aggressive: "The monster is aggressive and will not run away, even when heavily damaged, making it more dangerous in combat."
+    - stalker: "The monster is a stalker and will begin hunting the player as soon as they enter the map."
+    - disguises_itself: "The monster can disguise itself and may appear as a different type of monster or even a non-threatening object, making it more difficult to identify and prepare for in combat."
+    - sleepy: "The monster is sleepy and may be less active or aggressive, making it easier to avoid or defeat in combat."
+    - uses_cantrips: "The monster can use cantrips, which are minor magical abilities that can be used in combat or for utility purposes."
+    - uses_curses: "The monster can use curses, which are powerful magical abilities that can have negative effects on the player or other monsters."
+    - racist_against_humans: "The monster is racist against humans and may be more aggressive towards human characters and monsters."
+    - racist_against_undead: "The monster is racist against undead and may be more aggressive towards undead monsters."
+    - racist_against_holy: "The monster is racist against holy beings and may be more aggressive towards characters and monsters that are associated with holy forces."
+    - racist_against_profane: "The monster is racist against profane beings and may be more aggressive towards characters and monsters that are associated with profane forces."
+    - racist_against_orcs: "The monster is racist against orcs and may be more aggressive towards orc characters and monsters."    
+    - racist_against_elves: "The monster is racist against elves and may be more aggressive towards elf characters and monsters."
+    - racist_against_dwarves: "The monster is racist against dwarves and may be more aggressive towards dwarf characters and monsters."
+    - racist_against_goblins: "The monster is racist against goblins and may be more aggressive towards goblin characters and monsters."
+  

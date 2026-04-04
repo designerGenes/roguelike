@@ -1,0 +1,48 @@
+# - goblin_archer:
+    # name: (the monster's display name)
+    # description: (a short description of the monster)
+    # hp: (the monster's hit points)
+    # attack: (the monster's attack power)
+    # defense: (the monster's defense power)
+    # speed: (the monster's speed, which determines turn order and at high speeds allows for multiple actions per turn)
+    # flags: (a list of special traits or characteristics of the monster, such as "undead", "ranged", "weak", etc.)
+    # action_descriptions: (a set of descriptions for the monster's actions, which can be used to provide flavor text during combat)
+
+
+
+
+monsters:
+  - goblin_archer:
+      name: "Goblin Archer"
+      description: "A small, green creature with a bow and arrow."
+      hp: 20
+      attack: 5
+      defense: 2
+      speed: 1
+      flags:
+        - ranged
+        - weak
+        - pack_animal
+        - greedy
+      action_descriptions:
+        local_attack: "stabs you with a tiny dagger"
+        ranged_attack: "shoots an arrow at you"
+        death: "lets out a high-pitched scream as it dies"
+  - skeleton_warrior:
+      name: "Skeleton Warrior"
+      description: "A reanimated skeleton wielding a rusty sword."
+      hp: 30
+      attack: 7
+      defense: 4  
+      speed: 1
+      flags:
+        - undead
+        - poor
+      weak_to:
+        - holy
+        - blunt
+      strong_against:
+        - piercing
+        - slashing
+      action_descriptions:
+    
