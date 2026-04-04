@@ -1,48 +1,1222 @@
-# - goblin_archer:
-    # name: (the monster's display name)
-    # description: (a short description of the monster)
-    # hp: (the monster's hit points)
-    # attack: (the monster's attack power)
-    # defense: (the monster's defense power)
-    # speed: (the monster's speed, which determines turn order and at high speeds allows for multiple actions per turn)
-    # flags: (a list of special traits or characteristics of the monster, such as "undead", "ranged", "weak", etc.)
-    # action_descriptions: (a set of descriptions for the monster's actions, which can be used to provide flavor text during combat)
-
-
-
+# Monster template
+# (name):
+#   name: (the monster's display name)
+#   description: (a short description of the monster)
+#   hp: (the monster's hit points)
+#   attack: (the monster's attack power)
+#   defense: (the monster's defense power)
+#   speed: (the monster's speed, which determines turn order and at high speeds allows for multiple actions per turn)
+#   flags: (a list of special traits or characteristics of the monster, such as "undead", "ranged", "weak", etc.)
+#   weak_to: (optional) types or damage the monster is weak to
+#   strong_against: (optional) types or damage the monster resists
+#   action_descriptions: (descriptions for the monster's actions, which can be used to provide flavor text during combat)
 
 monsters:
-  - goblin_archer:
-      name: "Goblin Archer"
-      description: "A small, green creature with a bow and arrow."
-      hp: 20
-      attack: 5
-      defense: 2
-      speed: 1
-      flags:
-        - ranged
-        - weak
-        - pack_animal
-        - greedy
-      action_descriptions:
-        local_attack: "stabs you with a tiny dagger"
-        ranged_attack: "shoots an arrow at you"
-        death: "lets out a high-pitched scream as it dies"
-  - skeleton_warrior:
-      name: "Skeleton Warrior"
-      description: "A reanimated skeleton wielding a rusty sword."
-      hp: 30
-      attack: 7
-      defense: 4  
-      speed: 1
-      flags:
-        - undead
-        - poor
-      weak_to:
-        - holy
-        - blunt
-      strong_against:
-        - piercing
-        - slashing
-      action_descriptions:
+  goblin_scout:
+    name: "Goblin Scout"
+    description: "A small, nimble goblin scout wearing tattered leather armor."
+    hp: 12
+    attack: 4
+    defense: 1
+    speed: 2
+    flags: [goblinoid, weak, ranged, quick, pack_animal]
+    action_descriptions:
+      attack: "darts in and slashes with a rusty dagger"
+      death: "shrieks and collapses"
+  goblin_archer:
+    name: "Goblin Archer"
+    description: "A small, green creature with a bow and arrow."
+    hp: 15
+    attack: 5
+    defense: 2
+    speed: 2
+    flags: [goblinoid, weak, ranged, pack_animal]
+    action_descriptions:
+      attack: "shoots an arrow at you"
+      death: "lets out a high-pitched scream as it dies"
+  goblin_warrior:
+    name: "Goblin Warrior"
+    description: "A goblin with a chipped battle axe and crude armor."
+    hp: 18
+    attack: 6
+    defense: 2
+    speed: 1
+    flags: [goblinoid, weak, pack_animal]
+    action_descriptions:
+      attack: "swings a crude axe at you"
+      death: "falls defeated with a guttural howl"
+  goblin_shaman:
+    name: "Goblin Shaman"
+    description: "A goblin covered in mystical symbols and bone fetishes."
+    hp: 14
+    attack: 3
+    defense: 2
+    speed: 1
+    flags: [goblinoid, weak, spellcaster]
+    strong_against: [magic]
+    action_descriptions:
+      attack: "casts a glowing curse toward you"
+      death: "crumbles into dust with an eerie wail"
+  goblin_berserker:
+    name: "Goblin Berserker"
+    description: "A crazed goblin wielder of twin scimitars, eyes wild with fury."
+    hp: 20
+    attack: 8
+    defense: 1
+    speed: 2
+    flags: [goblinoid, weak, aggressive, fast]
+    action_descriptions:
+      attack: "screams and slashes wildly with both blades"
+      death: "yelps in defeat"
+  orc_raider:
+    name: "Orc Raider"
+    description: "A muscular orc wearing spiked leather armor."
+    hp: 25
+    attack: 7
+    defense: 3
+    speed: 1
+    flags: [orcish, strong, aggressive, pack_animal]
+    action_descriptions:
+      attack: "roars and cleaves with a massive cleaver"
+      death: "bellows a final cry of rage"
+  orc_warrior:
+    name: "Orc Warrior"
+    description: "A heavily armored orc wielding a great maul."
+    hp: 30
+    attack: 8
+    defense: 4
+    speed: 1
+    flags: [orcish, strong, tough, aggressive]
+    action_descriptions:
+      attack: "swings a crushing blow down at you"
+      death: "collapses with a deep, guttural groan"
+  orc_shaman:
+    name: "Orc Shaman"
+    description: "An orc covered in war paint and bone totems."
+    hp: 22
+    attack: 4
+    defense: 3
+    speed: 1
+    flags: [orcish, spellcaster, uses_curses]
+    strong_against: [magic]
+    action_descriptions:
+      attack: "chants a dark incantation"
+      death: "falls with a final curse"
+  orc_archer:
+    name: "Orc Archer"
+    description: "A ranged orc with a massive longbow."
+    hp: 20
+    attack: 6
+    defense: 2
+    speed: 2
+    flags: [orcish, ranged, strong]
+    action_descriptions:
+      attack: "fires a powerful arrow"
+      death: "drops to the ground"
+  orc_brute:
+    name: "Orc Brute"
+    description: "An extraordinarily large and muscular orc."
+    hp: 40
+    attack: 10
+    defense: 3
+    speed: 1
+    flags: [orcish, strong, tough, aggressive]
+    action_descriptions:
+      attack: "pounds you with a massive fist"
+      death: "falls like a felled tree"
+  skeleton_warrior:
+    name: "Skeleton Warrior"
+    description: "A reanimated skeleton wielding a rusty sword."
+    hp: 18
+    attack: 6
+    defense: 3
+    speed: 1
+    flags: [undead, poor]
+    weak_to: [holy, blunt]
+    strong_against: [piercing]
+    action_descriptions:
+      attack: "rattles and swings its weapon"
+      death: "collapses into a pile of bones"
+  skeleton_archer:
+    name: "Skeleton Archer"
+    description: "A skeletal archer drawing arrows from a quiver."
+    hp: 15
+    attack: 5
+    defense: 2
+    speed: 2
+    flags: [undead, ranged, poor]
+    weak_to: [holy, blunt]
+    action_descriptions:
+      attack: "lets loose a bone-tipped arrow"
+      death: "shatters into fragments"
+  skeleton_mage:
+    name: "Skeleton Mage"
+    description: "A robed skeleton crackling with arcane energy."
+    hp: 20
+    attack: 7
+    defense: 2
+    speed: 2
+    flags: [undead, spellcaster]
+    weak_to: [holy]
+    strong_against: [magic]
+    action_descriptions:
+      attack: "hurls a bolt of eldritch energy"
+      death: "explodes in spectral flames"
+  skeleton_knight:
+    name: "Skeleton Knight"
+    description: "An armored skeleton wielding a longsword and shield."
+    hp: 28
+    attack: 7
+    defense: 5
+    speed: 1
+    flags: [undead, armored]
+    weak_to: [holy, blunt]
+    action_descriptions:
+      attack: "slashes with superhuman speed"
+      death: "clatters to the ground in defeat"
+  skeleton_priest:
+    name: "Skeleton Priest"
+    description: "A skeletal figure in tattered robes carrying a cursed staff."
+    hp: 22
+    attack: 5
+    defense: 2
+    speed: 1
+    flags: [undead, spellcaster, uses_curses]
+    weak_to: [holy]
+    strong_against: [magic, negative_energy]
+    action_descriptions:
+      attack: "channels necrotic energy toward you"
+      death: "screams as its essence dissipates"
+  zombie:
+    name: "Zombie"
+    description: "A rotting corpse, slow but relentless."
+    hp: 20
+    attack: 5
+    defense: 2
+    speed: 0
+    flags: [undead, slow, mindless]
+    weak_to: [holy, fire]
+    action_descriptions:
+      attack: "lurches toward you and gnaws"
+      death: "collapses into decay"
+  zombie_brute:
+    name: "Zombie Brute"
+    description: "A massive zombie with overwhelming strength."
+    hp: 35
+    attack: 8
+    defense: 2
+    speed: 0
+    flags: [undead, slow, mindless, strong]
+    weak_to: [holy, fire]
+    action_descriptions:
+      attack: "swings its massive arms"
+      death: "falls with a wet thud"
+  zombie_crawler:
+    name: "Zombie Crawler"
+    description: "A limbless zombie that crawls along the ground."
+    hp: 12
+    attack: 3
+    defense: 1
+    speed: 1
+    flags: [undead, weak, mindless]
+    weak_to: [holy, fire]
+    action_descriptions:
+      attack: "attempts to bite your ankles"
+      death: "stops moving"
+  ghoul:
+    name: "Ghoul"
+    description: "A ghastly creature with an appetite for flesh."
+    hp: 22
+    attack: 6
+    defense: 2
+    speed: 2
+    flags: [undead, fast, aggressive]
+    weak_to: [holy, fire]
+    action_descriptions:
+      attack: "snarls and claws at you"
+      death: "dissolves into ooze"
+  wraith:
+    name: "Wraith"
+    description: "A spectral spirit of pure malice."
+    hp: 20
+    attack: 7
+    defense: 4
+    speed: 3
+    flags: [undead, ghostly, fast]
+    weak_to: [holy]
+    strong_against: [piercing, slashing]
+    action_descriptions:
+      attack: "phases through you with a cold touch"
+      death: "wails as it fades from existence"
+  spectre:
+    name: "Spectre"
+    description: "An ancient spirit trapped between worlds."
+    hp: 25
+    attack: 8
+    defense: 3
+    speed: 2
+    flags: [undead, ghostly, spellcaster]
+    weak_to: [holy]
+    strong_against: [piercing, slashing, magic]
+    action_descriptions:
+      attack: "unleashes a spectral bolt"
+      death: "vanishes with an anguished howl"
+  vampire_spawn:
+    name: "Vampire Spawn"
+    description: "A thrall created by a vampire's bite."
+    hp: 28
+    attack: 7
+    defense: 3
+    speed: 2
+    flags: [undead, vampiric, fast]
+    weak_to: [holy, sunlight, piercing_to_heart]
+    strong_against: [piercing]
+    action_descriptions:
+      attack: "lunges with fangs bared"
+      death: "crumbles to dust"
+  vampire_noble:
+    name: "Vampire Noble"
+    description: "An ancient vampire of terrible power."
+    hp: 50
+    attack: 10
+    defense: 5
+    speed: 2
+    flags: [undead, vampiric, spellcaster, strong]
+    weak_to: [holy, sunlight]
+    strong_against: [piercing, magic]
+    action_descriptions:
+      attack: "moves with inhuman swiftness"
+      death: "shrieks as dawn arrives"
+  imp:
+    name: "Imp"
+    description: "A tiny demonic creature with sharp claws."
+    hp: 10
+    attack: 4
+    defense: 1
+    speed: 3
+    flags: [demonic, weak, fast, magical]
+    weak_to: [holy]
+    strong_against: [fire]
+    action_descriptions:
+      attack: "bites and scratches frantically"
+      death: "squeaks and vanishes in flames"
+  hellhound:
+    name: "Hellhound"
+    description: "A black dog wreathed in flames."
+    hp: 30
+    attack: 8
+    defense: 3
+    speed: 2
+    flags: [demonic, fast, aggressive]
+    weak_to: [holy, cold, water]
+    strong_against: [fire]
+    action_descriptions:
+      attack: "snaps with smoking jaws"
+      death: "dissolves into hellfire"
+  demon_warrior:
+    name: "Demon Warrior"
+    description: "A muscular demon wielding flaming blades."
+    hp: 35
+    attack: 9
+    defense: 4
+    speed: 2
+    flags: [demonic, strong, aggressive, fast]
+    weak_to: [holy, water]
+    strong_against: [fire, acid]
+    action_descriptions:
+      attack: "slashes with infernal weapons"
+      death: "screams and explodes"
+  succubus:
+    name: "Succubus"
+    description: "A beautiful but dangerous demonic seductress."
+    hp: 28
+    attack: 7
+    defense: 3
+    speed: 2
+    flags: [demonic, fast, spellcaster]
+    weak_to: [holy]
+    strong_against: [magic, charm]
+    action_descriptions:
+      attack: "casts a mesmerizing spell"
+      death: "vanishes with a sultry laugh"
+  bandit:
+    name: "Bandit"
+    description: "A rough brigand looking for easy prey."
+    hp: 16
+    attack: 5
+    defense: 2
+    speed: 2
+    flags: [humanoid, greedy, aggressive]
+    action_descriptions:
+      attack: "draws a dagger and strikes"
+      death: "clutches wound and falls"
+  bandit_captain:
+    name: "Bandit Captain"
+    description: "A scarred veteran leading a criminal band."
+    hp: 28
+    attack: 7
+    defense: 3
+    speed: 1
+    flags: [humanoid, strong, aggressive]
+    action_descriptions:
+      attack: "delivers a practiced slash"
+      death: "falls with a final curse"
+  assassin:
+    name: "Assassin"
+    description: "A silent killer shrouded in darkness."
+    hp: 18
+    attack: 8
+    defense: 2
+    speed: 3
+    flags: [humanoid, fast, uses_cantrips]
+    action_descriptions:
+      attack: "moves like shadow and strikes"
+      death: "gasps and falls silently"
+  cultist:
+    name: "Cultist"
+    description: "A robed devotee of dark powers."
+    hp: 16
+    attack: 4
+    defense: 2
+    speed: 1
+    flags: [humanoid, spellcaster, uses_curses]
+    weak_to: [holy]
+    action_descriptions:
+      attack: "chants dark incantations"
+      death: "screams as faith crumbles"
+  knight:
+    name: "Knight"
+    description: "An armored warrior sworn to protect."
+    hp: 32
+    attack: 7
+    defense: 5
+    speed: 1
+    flags: [humanoid, strong, armored]
+    weak_to: [magic]
+    strong_against: [piercing, slashing]
+    action_descriptions:
+      attack: "strikes with valiant force"
+      death: "falls with honor"
+  mage:
+    name: "Mage"
+    description: "A spellcaster wielding arcane power."
+    hp: 18
+    attack: 6
+    defense: 2
+    speed: 2
+    flags: [humanoid, spellcaster]
+    strong_against: [magic]
+    action_descriptions:
+      attack: "unleashes a spell"
+      death: "collapses as magic fails"
+  paladin:
+    name: "Paladin"
+    description: "A holy warrior blessed with divine power."
+    hp: 35
+    attack: 8
+    defense: 5
+    speed: 1
+    flags: [humanoid, strong, holy, armored]
+    strong_against: [undead, demonic]
+    weak_to: [fire, cold]
+    action_descriptions:
+      attack: "smites with holy wrath"
+      death: "falls praying"
+  wolf:
+    name: "Wolf"
+    description: "A fierce gray wolf with sharp fangs."
+    hp: 18
+    attack: 6
+    defense: 2
+    speed: 2
+    flags: [beast, fast, pack_animal]
+    action_descriptions:
+      attack: "lunges with snapping jaws"
+      death: "whimpers as it falls"
+  dire_wolf:
+    name: "Dire Wolf"
+    description: "An enormous wolf the size of a horse."
+    hp: 32
+    attack: 9
+    defense: 3
+    speed: 2
+    flags: [beast, strong, fast, pack_animal]
+    action_descriptions:
+      attack: "rears back and mauls you"
+      death: "falls with a mournful howl"
+  bear:
+    name: "Bear"
+    description: "A powerful brown bear in a foul mood."
+    hp: 35
+    attack: 8
+    defense: 3
+    speed: 1
+    flags: [beast, strong, tough, aggressive]
+    action_descriptions:
+      attack: "swipes with immense claws"
+      death: "roars in pain before falling"
+  giant_spider:
+    name: "Giant Spider"
+    description: "An enormous arachnid the size of a horse."
+    hp: 22
+    attack: 7
+    defense: 2
+    speed: 2
+    flags: [beast, fast, toxic, ranged]
+    weak_to: [fire]
+    action_descriptions:
+      attack: "lunges with venomous fangs"
+      death: "curls up and expires"
+  giant_scorpion:
+    name: "Giant Scorpion"
+    description: "A massive scorpion with a poisoned tail."
+    hp: 25
+    attack: 7
+    defense: 3
+    speed: 1
+    flags: [beast, toxic, aggressive]
+    weak_to: [fire]
+    action_descriptions:
+      attack: "strikes with a poisoned tail"
+      death: "thrashes and goes still"
+  giant_snake:
+    name: "Giant Snake"
+    description: "A serpent as thick as a man's torso."
+    hp: 28
+    attack: 7
+    defense: 2
+    speed: 2
+    flags: [beast, fast, toxic]
+    weak_to: [fire, cold]
+    action_descriptions:
+      attack: "strikes with venomous fangs"
+      death: "coils and stills"
+  wyvern:
+    name: "Wyvern"
+    description: "A draconic creature with venomous tail."
+    hp: 40
+    attack: 9
+    defense: 4
+    speed: 2
+    flags: [draconic, strong, fast, toxic, ranged]
+    weak_to: [cold]
+    strong_against: [fire]
+    action_descriptions:
+      attack: "breathes poison and claws"
+      death: "crashes to the ground"
+  black_dragon:
+    name: "Black Dragon"
+    description: "A massive dragon of terrible power."
+    hp: 80
+    attack: 14
+    defense: 6
+    speed: 2
+    flags: [draconic, strong, tough, spellcaster]
+    weak_to: [cold]
+    strong_against: [fire, acid]
+    action_descriptions:
+      attack: "breathes a column of acid"
+      death: "roars defiantly before falling"
+  stone_golem:
+    name: "Stone Golem"
+    description: "A massive construct of animated stone."
+    hp: 50
+    attack: 9
+    defense: 6
+    speed: 0
+    flags: [golem, slow, tough, mindless]
+    weak_to: [magic, earth]
+    strong_against: [piercing, slashing]
+    action_descriptions:
+      attack: "pounds with stone fists"
+      death: "crumbles into rubble"
+  iron_golem:
+    name: "Iron Golem"
+    description: "A metallic construct of incredible strength."
+    hp: 60
+    attack: 10
+    defense: 7
+    speed: 0
+    flags: [golem, slow, tough, mindless]
+    weak_to: [magic, rust]
+    strong_against: [piercing, slashing, fire]
+    action_descriptions:
+      attack: "swings with inexorable force"
+      death: "topples with a metallic groan"
+  clay_golem:
+    name: "Clay Golem"
+    description: "A construct of hardened mud and clay."
+    hp: 35
+    attack: 7
+    defense: 4
+    speed: 0
+    flags: [golem, slow, mindless]
+    weak_to: [magic, water]
+    action_descriptions:
+      attack: "lumbers forward and strikes"
+      death: "shatters into pieces"
+  fire_elemental:
+    name: "Fire Elemental"
+    description: "A being of pure flame and heat."
+    hp: 28
+    attack: 8
+    defense: 2
+    speed: 2
+    flags: [elemental, elemental_fire, fast]
+    weak_to: [cold, water]
+    strong_against: [fire]
+    action_descriptions:
+      attack: "engulfs you in flames"
+      death: "smolders and extinguishes"
+  ice_elemental:
+    name: "Ice Elemental"
+    description: "A being of frozen water and cold."
+    hp: 28
+    attack: 7
+    defense: 3
+    speed: 1
+    flags: [elemental, elemental_water, freezing]
+    weak_to: [fire]
+    strong_against: [cold, water]
+    action_descriptions:
+      attack: "blasts you with frigid air"
+      death: "melts into puddles"
+  earth_elemental:
+    name: "Earth Elemental"
+    description: "A towering giant of stone and soil."
+    hp: 40
+    attack: 8
+    defense: 5
+    speed: 0
+    flags: [elemental, elemental_earth, slow, tough]
+    weak_to: [lightning, magic]
+    strong_against: [piercing, slashing]
+    action_descriptions:
+      attack: "pounds the ground"
+      death: "crumbles into dirt"
+  air_elemental:
+    name: "Air Elemental"
+    description: "A swirling vortex of wind and air."
+    hp: 22
+    attack: 6
+    defense: 2
+    speed: 3
+    flags: [elemental, elemental_air, fast]
+    weak_to: [earthen_magic]
+    action_descriptions:
+      attack: "buffets you with howling winds"
+      death: "dissipates into calm air"
+  chimera:
+    name: "Chimera"
+    description: "A horrifying creature with three heads."
+    hp: 45
+    attack: 10
+    defense: 4
+    speed: 1
+    flags: [draconic, strong, aggressive]
+    weak_to: [nature]
+    action_descriptions:
+      attack: "attacks with all three mouths"
+      death: "collapses in anguished roars"
+  basilisk:
+    name: "Basilisk"
+    description: "A serpent whose gaze turns flesh to stone."
+    hp: 35
+    attack: 8
+    defense: 3
+    speed: 1
+    flags: [beast, toxic, strong]
+    weak_to: [cold]
+    action_descriptions:
+      attack: "fixes you with a deadly stare"
+      death: "hisses and expires"
+  manticore:
+    name: "Manticore"
+    description: "A creature with a human head and lion's body."
+    hp: 40
+    attack: 9
+    defense: 4
+    speed: 2
+    flags: [beast, strong, ranged]
+    weak_to: [magic]
+    action_descriptions:
+      attack: "swiped claws and fires spines"
+      death: "roars in defeat"
+  werewolf:
+    name: "Werewolf"
+    description: "A hybrid creature caught between man and beast."
+    hp: 32
+    attack: 9
+    defense: 3
+    speed: 2
+    flags: [beast, humanoid, fast, strong, aggressive]
+    weak_to: [silver, holy]
+    action_descriptions:
+      attack: "claws and bites with fury"
+      death: "transforms back into a man as it dies"
+  harpy:
+    name: "Harpy"
+    description: "A flying creature with a woman's head and bird's body."
+    hp: 18
+    attack: 6
+    defense: 2
+    speed: 3
+    flags: [beast, fast, ranged]
+    weak_to: [wind]
+    action_descriptions:
+      attack: "dives and slashes with talons"
+      death: "plummets from the sky"
+  medusa:
+    name: "Medusa"
+    description: "A beautiful woman with a head of serpents."
+    hp: 28
+    attack: 7
+    defense: 3
+    speed: 2
+    flags: [humanoid, spellcaster, toxic]
+    weak_to: [magic]
+    strong_against: [petrification]
+    action_descriptions:
+      attack: "commands her serpents to strike"
+      death: "falls with a final curse"
+  shadow:
+    name: "Shadow"
+    description: "A being of pure darkness and malice."
+    hp: 20
+    attack: 7
+    defense: 2
+    speed: 2
+    flags: [undead, ghostly, elemental]
+    weak_to: [light, holy]
+    strong_against: [piercing, slashing, darkness]
+    action_descriptions:
+      attack: "coalesces and strikes"
+      death: "dissolves into nothingness"
+  revenant:
+    name: "Revenant"
+    description: "An undead warrior driven by hatred."
+    hp: 35
+    attack: 8
+    defense: 4
+    speed: 1
+    flags: [undead, strong, aggressive]
+    weak_to: [holy]
+    strong_against: [piercing]
+    action_descriptions:
+      attack: "swings with undying fury"
+      death: "wails as it returns to rest"
+  lich:
+    name: "Lich"
+    description: "An ancient sorcerer cheating death itself."
+    hp: 45
+    attack: 8
+    defense: 4
+    speed: 1
+    flags: [undead, spellcaster, strong]
+    weak_to: [holy, fire]
+    strong_against: [cold, magic]
+    action_descriptions:
+      attack: "casts devastating spells"
+      death: "screams as his phylactery fails"
+  troll:
+    name: "Troll"
+    description: "A hulking creature with terrible regeneration."
+    hp: 40
+    attack: 9
+    defense: 3
+    speed: 1
+    flags: [humanoid, strong, aggressive, regenerative]
+    weak_to: [fire, acid]
+    action_descriptions:
+      attack: "swings a massive club"
+      death: "collapses with a final snarl"
+  ogre:
+    name: "Ogre"
+    description: "A large brutish humanoid with great strength."
+    hp: 35
+    attack: 8
+    defense: 3
+    speed: 1
+    flags: [humanoid, strong, aggressive]
+    action_descriptions:
+      attack: "bellows and swings a club"
+      death: "crashes to the ground"
+  giant:
+    name: "Giant"
+    description: "A towering humanoid of immense size and power."
+    hp: 50
+    attack: 12
+    defense: 4
+    speed: 1
+    flags: [humanoid, strong, tough, aggressive]
+    weak_to: [magic]
+    action_descriptions:
+      attack: "hurls boulders or swings a massive weapon"
+      death: "falls like a felled tree"
+  pirate:
+    name: "Pirate"
+    description: "A cutthroat sea brigand seeking treasure."
+    hp: 18
+    attack: 6
+    defense: 2
+    speed: 2
+    flags: [humanoid, greedy, aggressive]
+    action_descriptions:
+      attack: "slashes with a cutlass"
+      death: "falls overboard"
+  hunter:
+    name: "Hunter"
+    description: "A skilled tracker with bow and blade."
+    hp: 20
+    attack: 6
+    defense: 2
+    speed: 2
+    flags: [humanoid, ranged, fast]
+    action_descriptions:
+      attack: "fires an arrow or cuts with knife"
+      death: "falls with a cry"
+  hag:
+    name: "Hag"
+    description: "An ancient witch twisted by magic."
+    hp: 26
+    attack: 6
+    defense: 2
+    speed: 2
+    flags: [humanoid, spellcaster, uses_curses]
+    weak_to: [holy]
+    strong_against: [magic]
+    action_descriptions:
+      attack: "cackles and curses you"
+      death: "shrieks as magic fails"
+  satyr:
+    name: "Satyr"
+    description: "A mischievous forest creature with goat legs."
+    hp: 18
+    attack: 5
+    defense: 2
+    speed: 2
+    flags: [humanoid, fast, magical]
+    action_descriptions:
+      attack: "pokes with a wooden staff"
+      death: "vanishes with a laugh"
+  nymph:
+    name: "Nymph"
+    description: "A beautiful nature spirit of the forest."
+    hp: 20
+    attack: 4
+    defense: 2
+    speed: 2
+    flags: [humanoid, magical, spellcaster]
+    weak_to: [cold]
+    action_descriptions:
+      attack: "summons nature's wrath"
+      death: "fades like morning mist"
+  dryad:
+    name: "Dryad"
+    description: "A tree spirit defending the forest."
+    hp: 25
+    attack: 6
+    defense: 3
+    speed: 1
+    flags: [humanoid, magical, nature, tough]
+    weak_to: [fire, axes]
+    strong_against: [piercing]
+    action_descriptions:
+      attack: "entangles you with roots"
+      death: "withers and dies"
+  centaur:
+    name: "Centaur"
+    description: "A warrior with the body of a horse."
+    hp: 30
+    attack: 7
+    defense: 3
+    speed: 2
+    flags: [humanoid, beast, ranged, fast]
+    action_descriptions:
+      attack: "fires an arrow or rams with hooves"
+      death: "falls with a pained neigh"
+  gargoyle:
+    name: "Gargoyle"
+    description: "A stone sentinel come to life."
+    hp: 32
+    attack: 8
+    defense: 5
+    speed: 1
+    flags: [golem, tough, aggressive]
+    weak_to: [magic]
+    strong_against: [piercing, slashing]
+    action_descriptions:
+      attack: "swipes with stone claws"
+      death: "cracks and tumbles apart"
+  goblin_spellslinger:
+    name: "Goblin Spellslinger"
+    description: "A goblin with a wand and arcane knowledge."
+    hp: 13
+    attack: 3
+    defense: 1
+    speed: 2
+    flags: [goblinoid, weak, spellcaster]
+    action_descriptions:
+      attack: "fires magical projectiles"
+      death: "explodes in sparks"
+  orc_warlord:
+    name: "Orc Warlord"
+    description: "A legendary orc leader of devastating strength."
+    hp: 55
+    attack: 12
+    defense: 5
+    speed: 1
+    flags: [orcish, strong, tough, aggressive]
+    action_descriptions:
+      attack: "delivers crushing blows"
+      death: "falls with a final battle cry"
+  skeleton_rogue:
+    name: "Skeleton Rogue"
+    description: "A nimble skeletal thief."
+    hp: 16
+    attack: 7
+    defense: 2
+    speed: 3
+    flags: [undead, fast, ranged]
+    weak_to: [holy, blunt]
+    action_descriptions:
+      attack: "throws daggers with precision"
+      death: "scatters into pieces"
+  zombie_plague:
+    name: "Zombie Plague"
+    description: "A contagious zombie spreading disease."
+    hp: 18
+    attack: 5
+    defense: 2
+    speed: 1
+    flags: [undead, toxic, mindless]
+    weak_to: [holy, fire]
+    action_descriptions:
+      attack: "lumbers toward you, spreading sickness"
+      death: "rots away"
+  ghast:
+    name: "Ghast"
+    description: "A powerful variant of the common ghoul."
+    hp: 28
+    attack: 8
+    defense: 3
+    speed: 2
+    flags: [undead, fast, aggressive]
+    weak_to: [holy, fire]
+    action_descriptions:
+      attack: "savagely mauls with claws"
+      death: "crumbles to dust"
+  banshee:
+    name: "Banshee"
+    description: "A wailing spirit that drives men mad."
+    hp: 24
+    attack: 5
+    defense: 2
+    speed: 3
+    flags: [undead, ghostly, spellcaster]
+    weak_to: [holy]
+    strong_against: [piercing, slashing]
+    action_descriptions:
+      attack: "shrieks with supernatural force"
+      death: "wails as it fades"
+  vampire_lord:
+    name: "Vampire Lord"
+    description: "An ancient master of the undead."
+    hp: 60
+    attack: 12
+    defense: 6
+    speed: 2
+    flags: [undead, vampiric, spellcaster, strong]
+    weak_to: [holy, sunlight]
+    strong_against: [piercing, magic]
+    action_descriptions:
+      attack: "moves with preternatural speed"
+      death: "falls with a scream"
+  demon_lord:
+    name: "Demon Lord"
+    description: "A powerful demon of immense authority."
+    hp: 70
+    attack: 13
+    defense: 6
+    speed: 2
+    flags: [demonic, strong, tough, spellcaster]
+    weak_to: [holy, water]
+    strong_against: [fire, acid]
+    action_descriptions:
+      attack: "unleashes infernal power"
+      death: "explodes into ash"
+  bandit_rogue:
+    name: "Bandit Rogue"
+    description: "A quick and deadly brigand."
+    hp: 14
+    attack: 6
+    defense: 2
+    speed: 3
+    flags: [humanoid, fast, aggressive]
+    action_descriptions:
+      attack: "strikes with poison-tipped blades"
+      death: "falls silently"
+  warrior:
+    name: "Warrior"
+    description: "A skilled fighter with years of experience."
+    hp: 26
+    attack: 7
+    defense: 3
+    speed: 1
+    flags: [humanoid, strong]
+    action_descriptions:
+      attack: "swings with combat experience"
+      death: "falls respectfully"
+  monk:
+    name: "Monk"
+    description: "A martial artist with disciplined training."
+    hp: 22
+    attack: 7
+    defense: 3
+    speed: 2
+    flags: [humanoid, fast]
+    action_descriptions:
+      attack: "strikes with furious speed"
+      death: "falls in respectful silence"
+  ranger:
+    name: "Ranger"
+    description: "A wilderness tracker and archer."
+    hp: 24
+    attack: 7
+    defense: 2
+    speed: 2
+    flags: [humanoid, ranged, fast]
+    action_descriptions:
+      attack: "fires a precise shot"
+      death: "falls with a last arrow"
+  sorcerer:
+    name: "Sorcerer"
+    description: "A spellcaster with innate magical power."
+    hp: 20
+    attack: 7
+    defense: 2
+    speed: 2
+    flags: [humanoid, spellcaster]
+    strong_against: [magic]
+    action_descriptions:
+      attack: "casts powerful sorceries"
+      death: "fades as magic fails"
+  necromancer:
+    name: "Necromancer"
+    description: "A dark mage commanding undead."
+    hp: 24
+    attack: 6
+    defense: 3
+    speed: 1
+    flags: [humanoid, spellcaster, uses_curses]
+    weak_to: [holy, fire]
+    strong_against: [undead]
+    action_descriptions:
+      attack: "summons dark magic"
+      death: "withers as power fades"
+  barbarian:
+    name: "Barbarian"
+    description: "A wild warrior fueled by primal rage."
+    hp: 30
+    attack: 10
+    defense: 2
+    speed: 2
+    flags: [humanoid, strong, aggressive, fast]
+    action_descriptions:
+      attack: "rages and strikes with fury"
+      death: "falls with a howl"
+  war_priest:
+    name: "War Priest"
+    description: "A holy warrior sworn to battle evil."
+    hp: 30
+    attack: 7
+    defense: 4
+    speed: 1
+    flags: [humanoid, holy, armored]
+    strong_against: [undead, demonic]
+    action_descriptions:
+      attack: "smites with divine favour"
+      death: "falls praying"
+  poison_spider:
+    name: "Poison Spider"
+    description: "An arachnid with lethal venom."
+    hp: 20
+    attack: 6
+    defense: 1
+    speed: 3
+    flags: [beast, fast, toxic, ranged]
+    weak_to: [fire]
+    action_descriptions:
+      attack: "lunges with venomous fangs"
+      death: "goes still"
+  leopard:
+    name: "Leopard"
+    description: "A sleek and deadly spotted cat."
+    hp: 20
+    attack: 7
+    defense: 2
+    speed: 3
+    flags: [beast, fast, aggressive]
+    action_descriptions:
+      attack: "pounces with claws extended"
+      death: "falls with a growl"
+  tiger:
+    name: "Tiger"
+    description: "A striped predator of immense strength."
+    hp: 28
+    attack: 8
+    defense: 2
+    speed: 2
+    flags: [beast, strong, fast, aggressive]
+    action_descriptions:
+      attack: "claws and bites with power"
+      death: "roars in defeat"
+  boar:
+    name: "Boar"
+    description: "A tusked beast with surprising speed."
+    hp: 22
+    attack: 7
+    defense: 2
+    speed: 2
+    flags: [beast, aggressive]
+    action_descriptions:
+      attack: "charges with vicious tusks"
+      death: "thrashes and falls"
+  eagle:
+    name: "Eagle"
+    description: "A massive bird of prey."
+    hp: 16
+    attack: 6
+    defense: 1
+    speed: 3
+    flags: [beast, fast, ranged]
+    action_descriptions:
+      attack: "dives with talons"
+      death: "falls from the sky"
+  owlbear:
+    name: "Owlbear"
+    description: "A terrible hybrid of bear and owl."
+    hp: 40
+    attack: 10
+    defense: 3
+    speed: 2
+    flags: [beast, strong, fast, aggressive]
+    action_descriptions:
+      attack: "mauls with terrible claws"
+      death: "falls with a final roar"
+  phoenix:
+    name: "Phoenix"
+    description: "A mythical bird of flame and rebirth."
+    hp: 35
+    attack: 9
+    defense: 3
+    speed: 2
+    flags: [draconic, elemental_fire, fast]
+    weak_to: [cold, water]
+    strong_against: [fire]
+    action_descriptions:
+      attack: "envelops you in sacred flames"
+      death: "explodes in brilliant fire"
+  deep_one:
+    name: "Deep One"
+    description: "An alien aquatic creature."
+    hp: 28
+    attack: 7
+    defense: 3
+    speed: 2
+    flags: [aquatic, strong]
+    weak_to: [fire]
+    strong_against: [water]
+    action_descriptions:
+      attack: "strikes with tentacles"
+      death: "sinks beneath the waves"
+  crab_giant:
+    name: "Giant Crab"
+    description: "An enormous crustacean with crushing claws."
+    hp: 25
+    attack: 8
+    defense: 4
+    speed: 1
+    flags: [beast, aquatic, tough]
+    weak_to: [fire]
+    strong_against: [piercing]
+    action_descriptions:
+      attack: "snaps with massive pincers"
+      death: "falls with a final snap"
+  will_o_wisp:
+    name: "Will-o'-Wisp"
+    description: "A floating orb of mysterious light."
+    hp: 15
+    attack: 5
+    defense: 1
+    speed: 4
+    flags: [elemental, fast, magical]
+    weak_to: [physical]
+    strong_against: [magic]
+    action_descriptions:
+      attack: "pulses with disorienting light"
+      death: "flickers out of existence"
+  wight:
+    name: "Wight"
+    description: "A powerful undead warrior trapped in its tomb."
+    hp: 32
+    attack: 9
+    defense: 4
+    speed: 1
+    flags: [undead, strong, aggressive]
+    weak_to: [holy, fire]
+    strong_against: [piercing]
+    action_descriptions:
+      attack: "unleashes terrible fury"
+      death: "falls with an anguished wail"
+  mummy:
+    name: "Mummy"
+    description: "An ancient wrapped corpse animated by magic."
+    hp: 30
+    attack: 6
+    defense: 3
+    speed: 0
+    flags: [undead, slow, uses_curses]
+    weak_to: [holy, fire]
+    strong_against: [piercing]
+    action_descriptions:
+      attack: "shambles forward with curse"
+      death: "crumbles to dust"
+  golem_flesh:
+    name: "Flesh Golem"
+    description: "A grotesque construct of stitched corpses."
+    hp: 45
+    attack: 10
+    defense: 3
+    speed: 0
+    flags: [golem, slow, tough, undead]
+    weak_to: [magic, fire]
+    strong_against: [piercing]
+    action_descriptions:
+      attack: "lurches forward with strength"
+      death: "collapses into decay"
+  ooze:
+    name: "Ooze"
+    description: "A gelatinous puddle of corrosive substance."
+    hp: 22
+    attack: 5
+    defense: 1
+    speed: 1
+    flags: [beast, toxic]
+    weak_to: [salt, cold]
+    strong_against: [piercing, slashing]
+    action_descriptions:
+      attack: "engulfs you with acidic ooze"
+      death: "dissolves into nothing"
+  mimic:
+    name: "Mimic"
+    description: "A shapeshifter disguised as a treasure chest."
+    hp: 26
+    attack: 8
+    defense: 2
+    speed: 2
+    flags: [beast, fast, magical, disguises_itself]
+    action_descriptions:
+      attack: "snaps with unexpected jaws"
+      death: "collapses into its true form"
     

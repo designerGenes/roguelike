@@ -1,55 +1,741 @@
+# Item template
+# (name)
+# description: (a short description of the item)
+# value: (the value of the item in gold)
+# rarity: (common, uncommon, rare, epic, legendary)
+# weight: (the weight of the item in pounds)
+# damage: (the damage the item does.  If this field is missing, the item does not do damage)
+# defense: (the defense the item provides.  If this field is missing, the item does not provide defense)
+# durability: (the durability of the item.  If this field is missing, the item is not breakable)
+# charges: (the number of charges the item has.  If this field is missing, the item does not have charges)
+# tags: (a list of tags that can be used to categorize the item, such as "fire", "ice", "poison", etc.)
+# activation_effect: (the effect that occurs when the item is activated.  This field is only applicable for items that have charges)
+
 weapons:
   ranged:
+    bows:
+      short_bow:
+        description: "A compact bow suitable for quick shots and close quarters."
+        value: 45
+        rarity: common
+        weight: 2.5
+        damage: 6
+        durability: 60
+        tags: [ranged, bow, wood]
+      long_bow:
+        description: "A powerful bow with excellent range and accuracy."
+        value: 75
+        rarity: uncommon
+        weight: 3.5
+        damage: 9
+        durability: 70
+        tags: [ranged, bow, wood]
+      composite_bow:
+        description: "A sophisticated bow combining horn and wood for superior performance."
+        value: 120
+        rarity: uncommon
+        weight: 3.0
+        damage: 10
+        durability: 85
+        tags: [ranged, bow, composite]
+    crossbows:
+      light_crossbow:
+        description: "A mechanical crossbow that deals consistent damage with less strength required."
+        value: 85
+        rarity: uncommon
+        weight: 4.5
+        damage: 8
+        durability: 75
+        tags: [ranged, crossbow, mechanical]
+      heavy_crossbow:
+        description: "A powerful crossbow capable of piercing heavy armor."
+        value: 150
+        rarity: rare
+        weight: 6.5
+        damage: 12
+        durability: 90
+        tags: [ranged, crossbow, mechanical]
+    muskets:
+      flintlock_musket:
+        description: "A firearm that deals significant damage but requires time to reload."
+        value: 200
+        rarity: rare
+        weight: 8.0
+        damage: 14
+        durability: 50
+        tags: [ranged, firearm, loud]
+      blunderbuss:
+        description: "A wide-muzzled firearm that spreads pellets in an area."
+        value: 180
+        rarity: rare
+        weight: 7.5
+        damage: 11
+        durability: 45
+        tags: [ranged, firearm, area, loud]
   slashing:
+    daggers:
+      iron_dagger:
+        description: "A simple iron dagger suitable for quick strikes."
+        value: 12
+        rarity: common
+        weight: 0.8
+        damage: 4
+        durability: 40
+        tags: [slashing, dagger, iron, quick]
+      steel_dagger:
+        description: "A well-forged steel dagger with better edge retention."
+        value: 25
+        rarity: uncommon
+        weight: 0.9
+        damage: 5
+        durability: 60
+        tags: [slashing, dagger, steel, quick]
+      boning_knife:
+        description: "A specialized knife designed for precision cuts."
+        value: 8
+        rarity: common
+        weight: 0.4
+        damage: 3
+        durability: 35
+        tags: [slashing, knife, utility]
+    swords:
+      short_sword:
+        description: "A versatile blade suitable for one-handed combat."
+        value: 35
+        rarity: common
+        weight: 2.5
+        damage: 7
+        durability: 65
+        tags: [slashing, sword, versitile]
+      long_sword:
+        description: "A well-balanced blade for both offense and defense."
+        value: 65
+        rarity: uncommon
+        weight: 3.5
+        damage: 9
+        durability: 75
+        tags: [slashing, sword, balanced]
+      greatsword:
+        description: "A massive two-handed sword dealing devastating damage."
+        value: 150
+        rarity: rare
+        weight: 6.0
+        damage: 14
+        durability: 85
+        tags: [slashing, sword, twohanded, heavy]
+      katana:
+        description: "An elegant curved blade emphasizing speed and precision."
+        value: 120
+        rarity: uncommon
+        weight: 3.0
+        damage: 10
+        durability: 80
+        tags: [slashing, sword, elegant, precision]
+    axes:
+      hand_axe:
+        description: "A compact axe suitable for one-handed use."
+        value: 28
+        rarity: common
+        weight: 2.8
+        damage: 8
+        durability: 70
+        tags: [slashing, axe, onehanded]
+      battle_axe:
+        description: "A formidable two-handed axe for serious combat."
+        value: 85
+        rarity: uncommon
+        weight: 5.5
+        damage: 12
+        durability: 80
+        tags: [slashing, axe, twohanded, heavy]
+      greataxe:
+        description: "A massive and devastating two-handed axe."
+        value: 180
+        rarity: rare
+        weight: 7.5
+        damage: 16
+        durability: 85
+        tags: [slashing, axe, twohanded, heavy]
+    flails:
+      morning_star:
+        description: "A spiked ball attached to a handle, effective against armor."
+        value: 60
+        rarity: uncommon
+        weight: 4.0
+        damage: 10
+        durability: 75
+        tags: [blunt, flail, spiked, armor_piercing]
+      barbed_flail:
+        description: "A flail with barbed spikes designed to inflict heavy wounds."
+        value: 95
+        rarity: uncommon
+        weight: 4.5
+        damage: 11
+        durability: 70
+        tags: [blunt, flail, barbed, armor_piercing]
   piercing:
+    spears:
+      short_spear:
+        description: "A simple spear suitable for thrusting attacks."
+        value: 20
+        rarity: common
+        weight: 2.5
+        damage: 7
+        durability: 65
+        tags: [piercing, spear, onehanded]
+      long_spear:
+        description: "A long spear with excellent reach for controlling distance."
+        value: 45
+        rarity: uncommon
+        weight: 3.5
+        damage: 9
+        durability: 75
+        tags: [piercing, spear, reach]
+      pike:
+        description: "A massive spear designed for anti-cavalry use."
+        value: 75
+        rarity: rare
+        weight: 5.0
+        damage: 11
+        durability: 80
+        tags: [piercing, spear, twohanded, reach]
+    rapiers:
+      rapier:
+        description: "An elegant blade emphasizing precision thrusts over cuts."
+        value: 55
+        rarity: uncommon
+        weight: 2.0
+        damage: 8
+        durability: 70
+        tags: [piercing, rapier, elegant, precision]
+      estoc:
+        description: "A specialized thrusting blade with minimal edge, pure penetration."
+        value: 80
+        rarity: rare
+        weight: 2.2
+        damage: 10
+        durability: 75
+        tags: [piercing, estoc, armor_piercing, precision]
   blunt:
+    maces:
+      club:
+        description: "A simple rounded weapon suitable for beginners."
+        value: 8
+        rarity: common
+        weight: 2.5
+        damage: 6
+        durability: 50
+        tags: [blunt, mace, simple]
+      mace:
+        description: "A reinforced club with a metal head for serious impact."
+        value: 30
+        rarity: common
+        weight: 3.5
+        damage: 8
+        durability: 70
+        tags: [blunt, mace, metal]
+      morning_star:
+        description: "A mace with protruding spikes for increased damage."
+        value: 60
+        rarity: uncommon
+        weight: 4.0
+        damage: 10
+        durability: 75
+        tags: [blunt, mace, spiked]
+    hammers:
+      war_hammer:
+        description: "A reinforced hammer designed for combat rather than construction."
+        value: 50
+        rarity: uncommon
+        weight: 4.5
+        damage: 10
+        durability: 80
+        tags: [blunt, hammer, armor_piercing]
+      maul:
+        description: "A massive two-handed hammer dealing enormous damage."
+        value: 110
+        rarity: rare
+        weight: 7.0
+        damage: 15
+        durability: 85
+        tags: [blunt, hammer, twohanded, heavy]
+      great_hammer:
+        description: "An immense hammer requiring significant strength to wield."
+        value: 160
+        rarity: rare
+        weight: 8.5
+        damage: 17
+        durability: 90
+        tags: [blunt, hammer, twohanded, heavy]
 armor:
   light:
+    leather_armor:
+      description: "A simple leather garment providing light protection."
+      value: 20
+      rarity: common
+      weight: 10.0
+      defense: 2
+      durability: 40
+      tags: [armor, light, leather]
+    studded_leather_armor:
+      description: "Leather armor reinforced with metal studs for better protection."
+      value: 45
+      rarity: uncommon
+      weight: 12.0
+      defense: 3
+      durability: 55
+      tags: [armor, light, leather, metal]
+    hide_armor:
+      description: "Heavy animal hide providing better protection than leather."
+      value: 35
+      rarity: common
+      weight: 15.0
+      defense: 3
+      durability: 50
+      tags: [armor, light, hide]
+    padded_armor:
+      description: "Multiple layers of cloth and padding for cushioned protection."
+      value: 15
+      rarity: common
+      weight: 8.0
+      defense: 1
+      durability: 35
+      tags: [armor, light, cloth]
+    cloth_armor:
+      description: "Basic woven cloth armor for minimal protection."
+      value: 5
+      rarity: common
+      weight: 5.0
+      defense: 1
+      durability: 25
+      tags: [armor, light, cloth]
+    mithril_armor:
+      description: "Legendary armor crafted from mithril, light yet incredibly strong."
+      value: 400
+      rarity: legendary
+      weight: 8.0
+      defense: 5
+      durability: 100
+      tags: [armor, light, mithril, mythical]
   medium:
+    chainmail_armor:
+      description: "Interlocked metal rings providing excellent protection."
+      value: 100
+      rarity: uncommon
+      weight: 25.0
+      defense: 4
+      durability: 70
+      tags: [armor, medium, metal, chainmail]
+    scale_mail_armor:
+      description: "Overlapping metal scales attached to leather for superior defense."
+      value: 110
+      rarity: uncommon
+      weight: 27.0
+      defense: 4
+      durability: 75
+      tags: [armor, medium, metal, scales]
+    brigandine_armor:
+      description: "Metal plates riveted to a fabric backing for balanced protection."
+      value: 120
+      rarity: uncommon
+      weight: 28.0
+      defense: 4
+      durability: 80
+      tags: [armor, medium, metal, plates]
+    lamellar_armor:
+      description: "Overlapping leather and metal plates sewn together for flexibility."
+      value: 95
+      rarity: uncommon
+      weight: 26.0
+      defense: 4
+      durability: 72
+      tags: [armor, medium, metal, leather]
+    ring_mail_armor:
+      description: "Large metal rings attached to a garment for easier movement."
+      value: 105
+      rarity: uncommon
+      weight: 24.0
+      defense: 4
+      durability: 68
+      tags: [armor, medium, metal, rings]
   heavy:
+    plate_armor:
+      description: "Metal plates covering vital areas, moderately heavy."
+      value: 200
+      rarity: rare
+      weight: 35.0
+      defense: 5
+      durability: 85
+      tags: [armor, heavy, metal, plates]
+    full_plate_armor:
+      description: "Complete metal plate coverage providing the best protection."
+      value: 300
+      rarity: rare
+      weight: 45.0
+      defense: 6
+      durability: 95
+      tags: [armor, heavy, metal, Full coverage]
+    half_plate_armor:
+      description: "Plate armor covering the torso and vital areas."
+      value: 175
+      rarity: uncommon
+      weight: 32.0
+      defense: 5
+      durability: 80
+      tags: [armor, heavy, metal, partial]
+    splint_armor:
+      description: "Metal splints reinforcing leather for excellent strength."
+      value: 160
+      rarity: uncommon
+      weight: 30.0
+      defense: 5
+      durability: 78
+      tags: [armor, heavy, metal, leather]
+    banded_armor:
+      description: "Horizontal bands of metal over a leather backing."
+      value: 150
+      rarity: uncommon
+      weight: 28.0
+      defense: 5
+      durability: 75
+      tags: [armor, heavy, metal, leather]
+    chain_armor:
+      description: "Full body covering of chainmail providing consistent protection."
+      value: 180
+      rarity: rare
+      weight: 38.0
+      defense: 5
+      durability: 88
+      tags: [armor, heavy, metal, chainmail]
 scrolls:
-# scrolls, like spellbooks can be scrolls of any spell.  When a scroll is generated, it will be assigned a spell, and the scroll's name will be based on the spell. 
-# The "size" of a scroll determines how many uses it has before it is consumed.  A small scroll has 1 use, a medium scroll has 3 uses, and a long scroll has 5 uses.
-  - small_scroll
-  - medium_scroll
-  - long_scroll
+  small_scroll:
+    description: "A compact scroll with limited magical charge."
+    value: 25
+    rarity: common
+    weight: 0.25
+    charges: 1
+    tags: [scroll, magic, consumable]
+    activation_effect: CAST_SPELL
+  medium_scroll:
+    description: "A standard scroll with moderate magical capacity."
+    value: 60
+    rarity: uncommon
+    weight: 0.5
+    charges: 3
+    tags: [scroll, magic, consumable]
+    activation_effect: CAST_SPELL
+  long_scroll:
+    description: "An elaborate scroll containing substantial magical reserves."
+    value: 120
+    rarity: rare
+    weight: 1.0
+    charges: 5
+    tags: [scroll, magic, consumable]
+    activation_effect: CAST_SPELL
 wands:
-  - iron_wand
-  - steel_wand
-  - molybdenum_wand
-  - crystal_wand
+  iron_wand:
+    description: "A basic wand crafted from iron and simple materials."
+    value: 35
+    rarity: common
+    weight: 0.8
+    charges: 10
+    durability: 50
+    tags: [wand, magic, rechargeable, metal]
+    activation_effect: CAST_SPELL
+  steel_wand:
+    description: "A reinforced wand of superior craftsmanship."
+    value: 75
+    rarity: uncommon
+    weight: 0.9
+    charges: 15
+    durability: 70
+    tags: [wand, magic, rechargeable, metal]
+    activation_effect: CAST_SPELL
+  molybdenum_wand:
+    description: "A rare wand crafted from exotic molybdenum metal."
+    value: 150
+    rarity: rare
+    weight: 1.0
+    charges: 20
+    durability: 85
+    tags: [wand, magic, rechargeable, metal, exotic]
+    activation_effect: CAST_SPELL
+  crystal_wand:
+    description: "A magnificent wand resonating with pure magical energy."
+    value: 250
+    rarity: rare
+    weight: 1.2
+    charges: 25
+    durability: 90
+    tags: [wand, magic, rechargeable, crystal, powerful]
+    activation_effect: CAST_SPELL
 potions:
+  minor_healing_potion:
+    description: "A simple potion that restores a small amount of health."
+    value: 15
+    rarity: common
+    weight: 0.3
+    charges: 1
+    tags: [potion, healing, consumable]
+    activation_effect: RESTORE_HEALTH
+  healing_potion:
+    description: "A standard potion for restoring health in combat."
+    value: 40
+    rarity: uncommon
+    weight: 0.3
+    charges: 1
+    tags: [potion, healing, consumable]
+    activation_effect: RESTORE_HEALTH
+  greater_healing_potion:
+    description: "A potent potion for restoring significant health."
+    value: 100
+    rarity: rare
+    weight: 0.4
+    charges: 1
+    tags: [potion, healing, consumable, powerful]
+    activation_effect: RESTORE_HEALTH
+  mana_potion:
+    description: "A potion that restores magical energy."
+    value: 45
+    rarity: uncommon
+    weight: 0.3
+    charges: 1
+    tags: [potion, mana, consumable]
+    activation_effect: RESTORE_MANA
+  antidote:
+    description: "A specialized potion that cures poison."
+    value: 30
+    rarity: uncommon
+    weight: 0.3
+    charges: 1
+    tags: [potion, antidote, consumable, utility]
+    activation_effect: REMOVE_POISON
 rings:
-# Rings can provide a variety of passive bonuses, such as increased health, mana, or resistances. 
-  - ring_of_health
-  - ring_of_mana
-  - ring_of_strength
-  - ring_of_agility
-  - ring_of_intellect
-  - ring_of_resistance
-  - ring_of_luck
-  - ring_of_protection
-  - ring_of_regeneration
-  - ring_of_stealth
+  ring_of_health:
+    description: "A simple ring that boosts the wearer's vitality."
+    value: 50
+    rarity: uncommon
+    weight: 0.05
+    tags: [ring, magic, health, passive, BOOST_HEALTH]
+  ring_of_mana:
+    description: "A mystical ring that increases magical capacity."
+    value: 55
+    rarity: uncommon
+    weight: 0.05
+    tags: [ring, magic, mana, passive, BOOST_MANA]
+  ring_of_strength:
+    description: "A ring that enhances physical power and damage."
+    value: 60
+    rarity: uncommon
+    weight: 0.05
+    tags: [ring, magic, strength, passive, BOOST_STRENGTH]
+  ring_of_agility:
+    description: "A ring that increases speed and reflexes."
+    value: 60
+    rarity: uncommon
+    weight: 0.05
+    tags: [ring, magic, agility, passive, BOOST_AGILITY]
+  ring_of_intellect:
+    description: "A ring that enhances magical ability and lore knowledge."
+    value: 60
+    rarity: uncommon
+    weight: 0.05
+    tags: [ring, magic, intellect, passive, BOOST_INTELLECT]
+  ring_of_resistance:
+    description: "A ring that provides protection against magical damage."
+    value: 80
+    rarity: rare
+    weight: 0.05
+    tags: [ring, magic, resistance, passive, BOOST_MAGIC_RESISTANCE]
+  ring_of_luck:
+    description: "A ring that improves odds in countless situations."
+    value: 100
+    rarity: rare
+    weight: 0.05
+    tags: [ring, magic, luck, passive, BOOST_LUCK]
+  ring_of_protection:
+    description: "A ring that shields the wearer from harm."
+    value: 90
+    rarity: rare
+    weight: 0.05
+    tags: [ring, magic, protection, passive, BOOST_DEFENSE]
+  ring_of_regeneration:
+    description: "A ring that slowly restores health over time."
+    value: 150
+    rarity: rare
+    weight: 0.05
+    tags: [ring, magic, healing, passive, REGENERATE_HEALTH]
+  ring_of_stealth:
+    description: "A ring that makes the wearer less noticeable."
+    value: 120
+    rarity: rare
+    weight: 0.05
+    tags: [ring, magic, stealth, passive, BOOST_STEALTH]
 amulets:
+  amulet_of_wisdom:
+    description: "A blessed amulet that grants the wearer greater insight."
+    value: 70
+    rarity: uncommon
+    weight: 0.15
+    tags: [amulet, magic, wisdom, passive, BOOST_WISDOM]
+  amulet_of_courage:
+    description: "An amulet that bolsters the wearer's resolve in battle."
+    value: 75
+    rarity: uncommon
+    weight: 0.15
+    tags: [amulet, magic, courage, passive, BOOST_COURAGE]
+  amulet_of_protection:
+    description: "A protective amulet warding against evil."
+    value: 90
+    rarity: rare
+    weight: 0.15
+    tags: [amulet, magic, protection, anti-evil, BOOST_PROTECTION]
 food:
-# Food is used to restore hunger, and can also provide temporary buffs or debuffs.  The "size" of a food item determines how much hunger it restores.  
-  - small_meal
-  - large_meal
-  - field_ration
-  - medicinal_herbs
+  small_meal:
+    description: "A light meal that quietly satisfies hunger."
+    value: 5
+    rarity: common
+    weight: 0.5
+    charges: 1
+    tags: [food, consumable, nutrition]
+    activation_effect: RESTORE_HUNGER
+  large_meal:
+    description: "A hearty meal that fills the stomach considerably."
+    value: 12
+    rarity: common
+    weight: 1.0
+    charges: 1
+    tags: [food, consumable, nutrition]
+    activation_effect: RESTORE_HUNGER
+  field_ration:
+    description: "Preserved provisions ideal for adventurers on the road."
+    value: 8
+    rarity: common
+    weight: 0.4
+    charges: 1
+    tags: [food, consumable, ration, portable]
+    activation_effect: RESTORE_HUNGER
+  medicinal_herbs:
+    description: "Herbs with healing properties that also satisfy hunger."
+    value: 25
+    rarity: uncommon
+    weight: 0.2
+    charges: 1
+    tags: [food, consumable, herb, healing]
+    activation_effect: RESTORE_HUNGER_AND_HEALTH
 tools:
+  lockpicks:
+    description: "A set of precision tools for opening locks."
+    value: 30
+    rarity: uncommon
+    weight: 0.3
+    durability: 50
+    tags: [tool, utility, lockpicking, PICK_LOCK]
+  rope:
+    description: "Sturdy rope useful for climbing and securing objects."
+    value: 10
+    rarity: common
+    weight: 2.0
+    durability: 60
+    tags: [tool, utility, rope, CLIMB]
+  bomb:
+    description: "An explosive device that deals damage in an area."
+    value: 80
+    rarity: rare
+    weight: 1.5
+    charges: 1
+    tags: [tool, explosive, consumable, damage]
+    activation_effect: AREA_DAMAGE
+  noisemaker:
+    description: "A device that creates loud sounds to distract or signal."
+    value: 15
+    rarity: common
+    weight: 0.5
+    charges: 5
+    tags: [tool, utility, distraction]
+    activation_effect: DISTRACT
 spellbooks:
-# spellbooks, like scrolls can be books of any spell.  When a spellbook is generated, it will be assigned a spell, and the book's name will be based on the spell. 
-# Using a spellbook removes it from the player's inventory and they permanently learn the spell.
-  - rare_spellbook
-  - common_spellbook
-  - demonic_spellbook
-  - holy_spellbook
-  - elemental_spellbook
-  - cantrips_spellbook
+  common_spellbook:
+    description: "An ordinary tome containing a single arcane spell."
+    value: 40
+    rarity: common
+    weight: 1.5
+    charges: 1
+    tags: [spellbook, magic, consumable, knowledge]
+    activation_effect: LEARN_SPELL
+  rare_spellbook:
+    description: "A finely bound book containing a powerful spell."
+    value: 120
+    rarity: rare
+    weight: 2.0
+    charges: 1
+    tags: [spellbook, magic, consumable, knowledge]
+    activation_effect: LEARN_SPELL
+  demonic_spellbook:
+    description: "A sinister tome bound in dark leather containing forbidden knowledge."
+    value: 150
+    rarity: rare
+    weight: 2.5
+    charges: 1
+    tags: [spellbook, magic, consumable, dark, evil]
+    activation_effect: LEARN_SPELL
+  holy_spellbook:
+    description: "A blessed tome containing divine magic."
+    value: 150
+    rarity: rare
+    weight: 2.5
+    charges: 1
+    tags: [spellbook, magic, consumable, holy, blessed]
+    activation_effect: LEARN_SPELL
+  elemental_spellbook:
+    description: "A manuscript focused on elemental forces and transformations."
+    value: 140
+    rarity: rare
+    weight: 2.2
+    charges: 1
+    tags: [spellbook, magic, consumable, elemental]
+    activation_effect: LEARN_SPELL
+  cantrips_spellbook:
+    description: "A primer of basic cantrips and simple magical tricks."
+    value: 25
+    rarity: uncommon
+    weight: 1.2
+    charges: 1
+    tags: [spellbook, magic, consumable, basic]
+    activation_effect: LEARN_SPELL
 artifacts:
-
-
-# notes
-# 
+  orb_of_power:
+    description: "An ancient orb radiating immense magical energy."
+    value: 500
+    rarity: legendary
+    weight: 3.0
+    charges: 20
+    tags: [artifact, magic, powerful, legendary]
+    activation_effect: CAST_SPELL
+  amulet_of_immortality:
+    description: "A legendary amulet rumored to grant eternal life."
+    value: 1000
+    rarity: legendary
+    weight: 0.2
+    tags: [artifact, amulet, immortality, legendary, unique, GRANT_IMMORTALITY]
+  ring_of_infinite_wisdom:
+    description: "A mystical ring containing the accumulated knowledge of ages."
+    value: 800
+    rarity: legendary
+    weight: 0.05
+    tags: [artifact, ring, wisdom, legendary, unique, GRANT_INFINITE_WISDOM]
+  crown_of_eternal_youth:
+    description: "A magnificent crown that preserves the wearer's youth forever."
+    value: 900
+    rarity: legendary
+    weight: 0.5
+    tags: [artifact, crown, youth, legendary, unique, GRANT_ETERNAL_YOUTH]
+  staff_of_the_ancients:
+    description: "A staff of immeasurable age containing ancient magic."
+    value: 750
+    rarity: legendary
+    weight: 4.0
+    charges: 50
+    durability: 100
+    tags: [artifact, staff, magic, ancient, legendary, unique]
+    activation_effect: CAST_SPELL
