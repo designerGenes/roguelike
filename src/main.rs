@@ -1,4 +1,5 @@
-mod keyboard_input;
+pub mod game_board;
+pub mod keyboard_input;
 
 use keyboard_input::begin_tracking_input;
 
